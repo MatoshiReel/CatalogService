@@ -6,6 +6,9 @@ import reel.ru.CatalogService.dto.origin.MovieDto;
 import reel.ru.CatalogService.entity.*;
 import reel.ru.CatalogService.mapper.origin.MovieDtoMapper;
 import reel.ru.CatalogService.repository.*;
+import reel.ru.CatalogService.service.issue.warning.RequestWarning;
+import reel.ru.CatalogService.service.issue.warning.WarningMessageFactory;
+import reel.ru.CatalogService.service.issue.warning.WarningReason;
 
 import java.util.*;
 
@@ -38,7 +41,7 @@ public class MovieService {
     }
 
     @Transactional
-    public void saveWithoutDuplicates(Movie movie) {
+    public RequestWarning saveWithoutDuplicates(Movie movie) {
         if(movieRepository.findByNameAndAlternativeNameAndYearAndPoster(movie.getName(), movie.getAlternativeName(), movie.getYear(), movie.getPoster()).isEmpty()) {
             movie.setType(this.saveMovieTypeWithoutDuplicate(movie.getType()));
             movie.setAgeRating(this.saveAgeRatingWithoutDuplicate(movie.getAgeRating()));
@@ -62,6 +65,9 @@ public class MovieService {
                 rating.setReviewSource(this.saveReviewSourceWithoutDuplicate(rating.getReviewSource()));
                 ratingRepository.save(rating);
             }
+            return null;
+        } else {
+            return RequestWarning.builder().warningReason(WarningReason.DUPLICATION).message(String.format(WarningMessageFactory.get(WarningReason.DUPLICATION), movie.getName())).build();
         }
     }
 

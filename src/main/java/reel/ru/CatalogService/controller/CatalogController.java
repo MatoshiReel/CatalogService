@@ -4,10 +4,14 @@ import com.google.gson.JsonSyntaxException;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import reel.ru.CatalogService.dto.origin.MovieDto;
 import reel.ru.CatalogService.entity.Movie;
+import reel.ru.CatalogService.service.issue.error.ErrorMessageFactory;
+import reel.ru.CatalogService.service.issue.error.ErrorReason;
+import reel.ru.CatalogService.service.issue.error.ParamRequestError;
+import reel.ru.CatalogService.service.issue.error.RequestError;
 import reel.ru.CatalogService.service.json.MovieDeserializer;
 import reel.ru.CatalogService.service.MovieService;
+import reel.ru.CatalogService.service.issue.warning.RequestWarning;
 
 import java.util.*;
 
@@ -23,33 +27,42 @@ public class CatalogController {
         this.movieService = movieService;
     }
 
-    @PostMapping(value = "/movie/push", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Set<Movie>> pushMovies(@RequestParam(value = "sourceType", required = false) String sourceType, @RequestBody(required = false) String moviesData) {
+    @PostMapping(value = "/movie/push", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> pushMovies(@RequestParam(value = "sourceType", required = false) String sourceType, @RequestBody(required = false) String moviesData) {
         if(sourceType == null || sourceType.isEmpty())
-            return ResponseEntity.badRequest().build(); //TODO ParamRequestError
+            return ResponseEntity.badRequest().body(ParamRequestError.builder().param("sourceType").errorReason(ErrorReason.EMPTY).message(String.format(ErrorMessageFactory.get(ErrorReason.EMPTY), "sourceType")).build());
         if(moviesData == null)
-            return ResponseEntity.badRequest().build(); //TODO RequestError
+            return ResponseEntity.badRequest().body(RequestError.builder().errorReason(ErrorReason.EMPTY).message(String.format(ErrorMessageFactory.get(ErrorReason.EMPTY), "body")).build());
         List<Movie> movies;
         try {
             movies = movieDeserializer.deserializeListBySourceType(moviesData, sourceType);
         } catch(JsonSyntaxException e) {
-            return ResponseEntity.badRequest().build(); //TODO RequestError
+            return ResponseEntity.badRequest().body(RequestError.builder().errorReason(ErrorReason.JSON_FORMAT).message(String.format(ErrorMessageFactory.get(ErrorReason.JSON_FORMAT))).build());
         } catch(IllegalArgumentException e) {
-            return ResponseEntity.badRequest().build(); //TODO ParamRequestError
+            return ResponseEntity.badRequest().body(ParamRequestError.builder().param("sourceType").errorReason(ErrorReason.NOT_MATCH).message(String.format(ErrorMessageFactory.get(ErrorReason.NOT_MATCH), sourceType)).build());
         }
+        List<RequestWarning> warnings = new ArrayList<>();
         for(Movie movie : movies)
-            movieService.saveWithoutDuplicates(movie); //TODO RequestWarning
-        return ResponseEntity.ok(null); //TODO RequestWarning
+            warnings.add(movieService.saveWithoutDuplicates(movie));
+        return ResponseEntity.ok(warnings);
     }
 
-    @GetMapping(value = "/movie/search/{id}")
-    public ResponseEntity<MovieDto> searchById(@PathVariable String id) {
+    @GetMapping(value = "/movie/search/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Object> searchById(@PathVariable String id) {
         UUID uuid;
         try {
             uuid = UUID.fromString(id);
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().build(); //TODO ParamRequestError
+            return ResponseEntity.badRequest().body(ParamRequestError.builder().param("uuid").errorReason(ErrorReason.BAD_FORMAT).message(ErrorMessageFactory.get(ErrorReason.BAD_FORMAT)).build());
         }
         return ResponseEntity.ok(movieService.getById(uuid));
+    }
+
+    @GetMapping("/movie/search")
+    public ResponseEntity<Object> search(@RequestParam("query") String query) {
+        if(query == null || query.isEmpty())
+            return ResponseEntity.badRequest().body(ParamRequestError.builder().param("query").errorReason(ErrorReason.EMPTY).message(String.format(ErrorMessageFactory.get(ErrorReason.EMPTY), "query")).build());
+
+        return ResponseEntity.notFound().build();
     }
 }
