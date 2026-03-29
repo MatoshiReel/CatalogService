@@ -4,6 +4,7 @@ import com.google.gson.JsonSyntaxException;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import reel.ru.CatalogService.dto.origin.MovieDto;
 import reel.ru.CatalogService.entity.Movie;
 import reel.ru.CatalogService.service.issue.error.ErrorMessageFactory;
 import reel.ru.CatalogService.service.issue.error.ErrorReason;
@@ -12,6 +13,7 @@ import reel.ru.CatalogService.service.issue.error.RequestError;
 import reel.ru.CatalogService.service.json.MovieDeserializer;
 import reel.ru.CatalogService.service.MovieService;
 import reel.ru.CatalogService.service.issue.warning.RequestWarning;
+import reel.ru.CatalogService.service.search.MovieSmartSearcher;
 
 import java.util.*;
 
@@ -21,10 +23,12 @@ import java.util.*;
 public class CatalogController {
     private final MovieDeserializer movieDeserializer;
     private final MovieService movieService;
+    private final MovieSmartSearcher movieSmartSearcher;
 
-    public CatalogController(MovieDeserializer movieDeserializer, MovieService movieService) {
+    public CatalogController(MovieDeserializer movieDeserializer, MovieService movieService, MovieSmartSearcher movieSmartSearcher) {
         this.movieDeserializer = movieDeserializer;
         this.movieService = movieService;
+        this.movieSmartSearcher = movieSmartSearcher;
     }
 
     @PostMapping(value = "/movie/push", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
@@ -43,7 +47,7 @@ public class CatalogController {
         }
         List<RequestWarning> warnings = new ArrayList<>();
         for(Movie movie : movies)
-            warnings.add(movieService.saveWithoutDuplicates(movie));
+            warnings.add(movieService.saveWithoutDuplicate(movie));
         return ResponseEntity.ok(warnings);
     }
 
@@ -58,11 +62,11 @@ public class CatalogController {
         return ResponseEntity.ok(movieService.getById(uuid));
     }
 
-    @GetMapping("/movie/search")
+    @GetMapping(value = "/movie/search", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Object> search(@RequestParam("query") String query) {
         if(query == null || query.isEmpty())
             return ResponseEntity.badRequest().body(ParamRequestError.builder().param("query").errorReason(ErrorReason.EMPTY).message(String.format(ErrorMessageFactory.get(ErrorReason.EMPTY), "query")).build());
-
-        return ResponseEntity.notFound().build();
+        List<MovieDto> moviesDto = movieSmartSearcher.search(query).stream().map(id -> movieService.getById(UUID.fromString(id))).toList();
+        return ResponseEntity.ok(moviesDto);
     }
 }

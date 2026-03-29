@@ -41,7 +41,7 @@ public class MovieService {
     }
 
     @Transactional
-    public RequestWarning saveWithoutDuplicates(Movie movie) {
+    public RequestWarning saveWithoutDuplicate(Movie movie) {
         if(movieRepository.findByNameAndAlternativeNameAndYearAndPoster(movie.getName(), movie.getAlternativeName(), movie.getYear(), movie.getPoster()).isEmpty()) {
             movie.setType(this.saveMovieTypeWithoutDuplicate(movie.getType()));
             movie.setAgeRating(this.saveAgeRatingWithoutDuplicate(movie.getAgeRating()));
