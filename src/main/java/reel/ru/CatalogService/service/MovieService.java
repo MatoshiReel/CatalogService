@@ -35,13 +35,17 @@ public class MovieService {
     }
 
     @Transactional
-    public MovieDto getById(UUID id) {
+    public MovieDto getById(UUID id) throws NullPointerException {
+        if(id == null)
+            throw new NullPointerException();
         Optional<Movie> movie = movieRepository.findById(id);
         return movie.map(movieDtoMapper::toDto).orElse(null);
     }
 
     @Transactional
     public RequestWarning saveWithoutDuplicate(Movie movie) {
+        if(movie == null)
+            return RequestWarning.builder().warningReason(WarningReason.EMPTY).message(String.format(WarningMessageFactory.get(WarningReason.EMPTY), "movie")).build();
         if(movieRepository.findByNameAndAlternativeNameAndYearAndPoster(movie.getName(), movie.getAlternativeName(), movie.getYear(), movie.getPoster()).isEmpty()) {
             movie.setType(this.saveMovieTypeWithoutDuplicate(movie.getType()));
             movie.setAgeRating(this.saveAgeRatingWithoutDuplicate(movie.getAgeRating()));

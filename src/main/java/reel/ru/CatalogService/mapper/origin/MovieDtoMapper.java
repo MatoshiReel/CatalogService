@@ -33,6 +33,8 @@ public class MovieDtoMapper implements DtoMapper<MovieDto, Movie> {
 
     @Override
     public MovieDto toDto(Movie entity) {
+        if(entity == null)
+            return  null;
         MovieDto dto = new MovieDto();
         if(entity.getId() != null)
             dto.id = entity.getId().toString();
@@ -44,10 +46,8 @@ public class MovieDtoMapper implements DtoMapper<MovieDto, Movie> {
         dto.backdrop = entity.getBackdrop();
         dto.length = entity.getLength();
         dto.isSeries = entity.isSeries();
-        if(entity.getType() != null)
-            dto.type = movieTypeDtoMapper.toDto(entity.getType());
-        if(entity.getAgeRating() != null)
-            dto.ageRating = ageRatingDtoMapper.toDto(entity.getAgeRating());
+        dto.type = movieTypeDtoMapper.toDto(entity.getType());
+        dto.ageRating = ageRatingDtoMapper.toDto(entity.getAgeRating());
         for(Rating rating : entity.getRatings())
             dto.ratings.add(ratingDtoMapper.toDto(rating));
         for(Genre genre : entity.getGenres())
@@ -59,6 +59,8 @@ public class MovieDtoMapper implements DtoMapper<MovieDto, Movie> {
 
     @Override
     public Movie fromDto(MovieDto dto) {
+        if(dto == null)
+            return  null;
         Movie entity = new Movie();
         entity.setName(dto.name);
         entity.setAlternativeName(dto.alternativeName);

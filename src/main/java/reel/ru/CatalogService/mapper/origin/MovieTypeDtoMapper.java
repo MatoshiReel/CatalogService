@@ -9,6 +9,8 @@ import reel.ru.CatalogService.mapper.DtoMapper;
 public class MovieTypeDtoMapper implements DtoMapper<MovieTypeDto, MovieType> {
     @Override
     public MovieTypeDto toDto(MovieType entity) {
+        if(entity == null)
+            return  null;
         MovieTypeDto dto = new MovieTypeDto();
         dto.name = entity.getName();
         return dto;
@@ -16,6 +18,8 @@ public class MovieTypeDtoMapper implements DtoMapper<MovieTypeDto, MovieType> {
 
     @Override
     public MovieType fromDto(MovieTypeDto dto) {
+        if(dto == null)
+            return  null;
         MovieType entity = new MovieType();
         entity.setName(dto.name);
         return entity;

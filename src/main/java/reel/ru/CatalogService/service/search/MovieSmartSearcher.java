@@ -20,7 +20,9 @@ public class MovieSmartSearcher implements Searcher {
     }
 
     @Override
-    public List<String> search(String query) {
+    public List<String> search(String query) throws NullPointerException {
+        if(query == null)
+            throw new NullPointerException();
         MultiMatchQuery multiMatchQuery = new MultiMatchQuery.Builder().query(query).fields("name").boost(3.0f).fields("alternativeName").boost(2.0f).fields("description").build();
         NativeQuery nativeQuery = new NativeQueryBuilder().withQuery(multiMatchQuery._toQuery()).withMaxResults(30).build();
         SearchHits<MovieDoc> searchHits = operations.search(nativeQuery, MovieDoc.class);

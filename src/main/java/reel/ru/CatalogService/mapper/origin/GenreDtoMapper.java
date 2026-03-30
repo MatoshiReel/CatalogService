@@ -9,6 +9,8 @@ import reel.ru.CatalogService.mapper.DtoMapper;
 public class GenreDtoMapper implements DtoMapper<GenreDto, Genre> {
     @Override
     public GenreDto toDto(Genre entity) {
+        if(entity == null)
+            return  null;
         GenreDto dto = new GenreDto();
         dto.name = entity.getName();
         return dto;
@@ -16,6 +18,8 @@ public class GenreDtoMapper implements DtoMapper<GenreDto, Genre> {
 
     @Override
     public Genre fromDto(GenreDto dto) {
+        if(dto == null)
+            return  null;
         Genre entity = new Genre();
         entity.setName(dto.name);
         return entity;

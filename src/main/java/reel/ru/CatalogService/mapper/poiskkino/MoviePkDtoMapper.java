@@ -35,10 +35,12 @@ public class MoviePkDtoMapper implements SingleDtoMapper<MoviePkDto, Movie> {
         if(dto.rating != null) {
             entity.getRatings().addAll(ratingPkDtoMapper.fromDto(dto));
         }
-        for(GenrePkDto genre : dto.genres)
-            entity.getGenres().add(new Genre(genre.name));
-        for(CountryPkDto country : dto.countries)
-            entity.getCountries().add(new Country(country.name));
+        if(dto.genres != null)
+            for(GenrePkDto genre : dto.genres)
+                entity.getGenres().add(new Genre(genre.name));
+        if(dto.countries != null)
+            for(CountryPkDto country : dto.countries)
+                entity.getCountries().add(new Country(country.name));
         return entity;
     }
 }

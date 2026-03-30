@@ -9,6 +9,8 @@ import reel.ru.CatalogService.mapper.DtoMapper;
 public class ReviewSourceDtoMapper implements DtoMapper<ReviewSourceDto, ReviewSource> {
     @Override
     public ReviewSourceDto toDto(ReviewSource entity) {
+        if(entity == null)
+            return  null;
         ReviewSourceDto dto = new ReviewSourceDto();
         dto.title = entity.getTitle();
         dto.name = entity.getName();
@@ -17,6 +19,8 @@ public class ReviewSourceDtoMapper implements DtoMapper<ReviewSourceDto, ReviewS
 
     @Override
     public ReviewSource fromDto(ReviewSourceDto dto) {
+        if(dto == null)
+            return  null;
         ReviewSource entity = new ReviewSource();
         entity.setTitle(dto.title);
         entity.setName(dto.name);

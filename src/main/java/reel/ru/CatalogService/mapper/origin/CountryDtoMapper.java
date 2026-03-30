@@ -9,6 +9,8 @@ import reel.ru.CatalogService.mapper.DtoMapper;
 public class CountryDtoMapper implements DtoMapper<CountryDto, Country> {
     @Override
     public CountryDto toDto(Country entity) {
+        if(entity == null)
+            return  null;
         CountryDto dto = new CountryDto();
         dto.name = entity.getName();
         return dto;
@@ -16,6 +18,8 @@ public class CountryDtoMapper implements DtoMapper<CountryDto, Country> {
 
     @Override
     public Country fromDto(CountryDto dto) {
+        if(dto == null)
+            return  null;
         Country entity = new Country();
         entity.setName(dto.name);
         return entity;

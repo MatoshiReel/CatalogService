@@ -23,7 +23,7 @@ public class Movie {
     @Column(name = "alternative_name")
     private String alternativeName;
 
-    @Column(name = "year", nullable = false)
+    @Column(name = "release_year", nullable = false)
     private short year;
 
     @Column(name = "description", length = 2048)
