@@ -10,12 +10,12 @@ import org.springframework.data.elasticsearch.client.elc.ElasticsearchConfigurat
 public class ElasticSearchClientConfig extends ElasticsearchConfiguration {
     @Value("${ES_URL}")
     private String url;
+    @Value("${ES_SSL_FINGERPRINT}")
+    private String ssl;
     @Value("${ES_USERNAME}")
     private String username;
     @Value("${ES_PASSWORD}")
     private String password;
-    @Value("${ES_SSL}")
-    private String ssl;
 
     @Override
     public ClientConfiguration clientConfiguration() {

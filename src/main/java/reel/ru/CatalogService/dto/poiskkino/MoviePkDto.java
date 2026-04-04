@@ -2,6 +2,11 @@ package reel.ru.CatalogService.dto.poiskkino;
 
 import java.util.List;
 
+/**
+ * {@code MoviePkDto} is a DTO,
+ * that describes the JSON structure of open api called poiskkino.dev (PK).
+ * Used only for deserializing.
+ */
 public class MoviePkDto {
     public String name;
     public String alternativeName;

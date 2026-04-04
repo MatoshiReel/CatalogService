@@ -42,6 +42,12 @@ public class MovieService {
         return movie.map(movieDtoMapper::toDto).orElse(null);
     }
 
+    /**
+     * Save {@link Movie} entity to the database,
+     * if it doesn't exist yet or return {@link RequestWarning} to point out
+     * that this movie already exist without duplication.
+     * @see RequestWarning
+     */
     @Transactional
     public RequestWarning saveWithoutDuplicate(Movie movie) {
         if(movie == null)

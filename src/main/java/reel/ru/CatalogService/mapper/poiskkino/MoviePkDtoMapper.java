@@ -7,6 +7,9 @@ import reel.ru.CatalogService.dto.poiskkino.MoviePkDto;
 import reel.ru.CatalogService.entity.*;
 import reel.ru.CatalogService.mapper.SingleDtoMapper;
 
+/**
+ * @see MoviePkDto
+ */
 @Component
 public class MoviePkDtoMapper implements SingleDtoMapper<MoviePkDto, Movie> {
     private final RatingPkDtoMapper ratingPkDtoMapper;

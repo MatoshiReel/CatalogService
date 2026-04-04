@@ -11,6 +11,10 @@ import reel.ru.CatalogService.mapper.SingleDtoMapper;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * @see RatingPkDto
+ * @see MoviePkDto
+ */
 @Component
 public class RatingPkDtoMapper implements SingleDtoMapper<MoviePkDto, Set<Rating>> {
     @Override

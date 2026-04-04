@@ -23,18 +23,25 @@ public class MovieDeserializer {
         this.movieDtoMapper = movieDtoMapper;
     }
 
-    public List<Movie> deserializeListBySourceType(String moviesData, SourceType sourceType) throws JsonSyntaxException, IllegalArgumentException, NullPointerException {
+    /**
+     * Deserialize JSON {@link String} of the DTO array structure to {@link List} of the {@link Movie} entities.
+     * @param moviesJson is a JSON {@link String} with one of the DTO structure.
+     * @see MovieDto
+     * @see MoviePkDto
+     * @see SourceType
+     */
+    public List<Movie> deserializeListBySourceType(String moviesJson, SourceType sourceType) throws JsonSyntaxException, IllegalArgumentException, NullPointerException {
         List<Movie> movies = new ArrayList<>();
         if(sourceType == null) {
             throw new NullPointerException("sourceType is null");
         } else {
             if (sourceType == SourceType.ORIGIN) {
-                HashSet<MovieDto> moviesDto = GsonFactory.get().fromJson(moviesData, new TypeToken<HashSet<MovieDto>>() {}.getType());
+                HashSet<MovieDto> moviesDto = GsonFactory.get().fromJson(moviesJson, new TypeToken<HashSet<MovieDto>>() {}.getType());
                 for(MovieDto movieDto : moviesDto)
                     movies.add(movieDtoMapper.fromDto(movieDto));
                 return movies;
             } else if (sourceType == SourceType.POISKKINO) {
-                HashSet<MoviePkDto> moviesPkDto = GsonFactory.get().fromJson(moviesData, new TypeToken<HashSet<MoviePkDto>>() {}.getType());
+                HashSet<MoviePkDto> moviesPkDto = GsonFactory.get().fromJson(moviesJson, new TypeToken<HashSet<MoviePkDto>>() {}.getType());
                 for(MoviePkDto moviePkDto : moviesPkDto)
                     movies.add(moviePkDtoMapper.fromDto(moviePkDto));
                 return movies;

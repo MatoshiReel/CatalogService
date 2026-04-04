@@ -1,6 +1,5 @@
 package reel.ru.CatalogService.entity;
 
-import com.google.gson.annotations.Expose;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

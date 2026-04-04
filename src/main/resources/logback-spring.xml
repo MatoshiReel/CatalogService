@@ -1,6 +1,6 @@
 <configuration>
     <property name="LOG_PATH" value="${LOG_PATH}"/>
-     <property name="LOG_FILE_NAME" value="${LOG_FILE_NAME}"/>
+     <property name="LOG_FILE_NAME" value="test"/>
 
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>

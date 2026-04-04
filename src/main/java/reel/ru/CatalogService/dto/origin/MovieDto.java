@@ -1,8 +1,5 @@
 package reel.ru.CatalogService.dto.origin;
 
-
-import reel.ru.CatalogService.entity.*;
-
 import java.util.HashSet;
 import java.util.Set;
 

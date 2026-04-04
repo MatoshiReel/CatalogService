@@ -19,6 +19,9 @@ public class MovieSmartSearcher implements Searcher {
         this.operations = operations;
     }
 
+    /**
+     * @return {@link List} of {@link String} with UUID values for {@link reel.ru.CatalogService.entity.Movie} entity.
+     */
     @Override
     public List<String> search(String query) throws NullPointerException {
         if(query == null)
