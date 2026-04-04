@@ -35,7 +35,7 @@ The following security measures are implemented:
 2. **DataBase Connection**
     - **Spring Boot Data JPA** - connection to the major SQL database
     - **PostgreSQL Driver**
-    - **Spring Boot Data ElasticSearch** - connection to Redis
+    - **Spring Boot Data ElasticSearch** - connection to Elasticsearch
 3. **Logging**
     - **Logback** - logging framework
 4. **API Documentation**
